@@ -1,6 +1,6 @@
 # Handoff
 
-Estado al 2026-12-03.
+Estado al 2026-12-04.
 
 ## Hecho
 - [x] Diagnóstico de demanda por canal 2024–2026 (`diagnostico/01`)
@@ -9,16 +9,23 @@ Estado al 2026-12-03.
 - [x] Del lead al NMRR, pagado contra no pagado (`diagnostico/04`)
 - [x] Plan de 90 días con metas (`plan/plan-90-dias.md`)
 - [x] Queries reproducibles en `diagnostico/sql/`
+- [x] Avance de pendientes: orgánico por página, Meta contra HubSpot y etapa de los SQL no pagados (`diagnostico/05`)
 
 ## Pendientes
-- [ ] **Causa técnica del orgánico**: revisar indexación, cobertura y cambios en el sitio
-      desde abril de 2026 (Search Console, Webflow o el CMS). La posición del blog pasó de 9.0 a 12.8.
+- [ ] **Causa técnica del orgánico** (avance en `diagnostico/05`): no es indexación. Las mismas
+      167 páginas del blog pierden 76% de impresiones y bajan de posición 8.7 a 15.6. Falta ubicar
+      la semana en que empieza y cruzarla con las actualizaciones de Google y con los cambios del sitio.
 - [ ] **Búsquedas de la categoría en México** (Google Trends o Semrush): ¿cae la demanda total
       de "LMS", "plataforma de capacitación", "evaluación de desempeño"?
 - [ ] **Línea base de visibilidad en IA**: 30 preguntas de compra en ChatGPT, Gemini, Perplexity
       y los resúmenes de Google; registrar si citan a Lapzo y a qué competidores.
-- [ ] **SQL no pagados perdidos en 2026**: revisarlos con Ventas (la tasa a ganado bajó de 10.7% a 4.9%).
-- [ ] **Conversión por landing** en Meta y Microsoft: cruzar `ads_spend_by_ad` con los leads de HubSpot.
+- [ ] **SQL no pagados de 2026 con Ventas** (avance en `diagnostico/05`): 34 de 123 siguen abiertos,
+      19 de ellos en "Demo agendado". Revisar si están activos y por qué subieron los descalificados (20 → 35).
+- [ ] **Meta contra HubSpot** (avance en `diagnostico/05`): en oct–nov 2026 sólo 19% de los leads que
+      reporta Meta llegan a HubSpot. Revisar el evento de conversión y los formularios antes de
+      cambiar la creatividad.
+- [ ] **Conversión por landing** en Meta y Microsoft: cruzar `ads_spend_by_ad` con los leads de HubSpot
+      (los negocios no traen el ID del anuncio; hace falta UTM o `campana_del_lead` consistente).
 - [ ] **Cuadrar cifras** contra el reporte semanal (`mkt-data-pipelines/reports`), que excluye
       pruebas, clientes y duplicados de empresa.
 

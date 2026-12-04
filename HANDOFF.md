@@ -1,6 +1,6 @@
 # Handoff
 
-Estado al 2026-12-03.
+Estado al 2026-12-04.
 
 ## Hecho
 - [x] Diagnóstico de demanda por canal 2024–2026 (`diagnostico/01`)
@@ -9,9 +9,11 @@ Estado al 2026-12-03.
 - [x] Del lead al NMRR, pagado contra no pagado (`diagnostico/04`)
 - [x] Plan de 90 días con metas (`plan/plan-90-dias.md`)
 - [x] Queries reproducibles en `diagnostico/sql/`
+- [x] Decisiones por canal con outbound y «Recovered» (`diagnostico/05`, `sql/06`, `sql/07`)
 - [x] Validación de ganados (2026-12-04): sólo «Ganado» actual de Field Sales, revisados uno por uno
 
 ## Pendientes
+- [ ] **Instrumentar el motor outbound**: guardar cada lote semanal (semana y SDR) en BigQuery y medir lote → reunión → oportunidad → ganado.
 - [ ] **Causa técnica del orgánico**: revisar indexación, cobertura y cambios en el sitio
       desde abril de 2026 (Search Console, Webflow o el CMS). La posición del blog pasó de 9.0 a 12.8.
 - [ ] **Búsquedas de la categoría en México** (Google Trends o Semrush): ¿cae la demanda total

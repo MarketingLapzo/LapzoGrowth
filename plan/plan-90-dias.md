@@ -14,10 +14,14 @@ Base: promedio mensual de mayo a noviembre de 2026 (`sql/05_serie_mensual.sql`).
 | SQL no pagados al mes | 13 | 13 | 15 | **18** |
 | Leads de pauta al mes | 78 | 84 | 92 | **100** |
 | Costo por SQL de pauta | $7.9k | ≤ $7.2k | ≤ $6.5k | **≤ $6.0k** |
+| Oportunidades outbound al mes | 7 | 9 | 12 | **15** |
+| SQL orgánicos al mes | 4 | 4 | 5 | **6** |
 | Menciones de Lapzo en respuestas de IA (30 preguntas fijas) | por medir | línea base | +10% | **+30%** |
 
 Las metas de SQL y costo por SQL asumen el mismo gasto mensual en pauta (~$275k MXN):
 más SQL con el mismo gasto es lo que baja el costo por SQL.
+
+Decisiones por canal y su respaldo: `diagnostico/05-decisiones-por-canal.md`.
 
 ## Diciembre 2026 · preparar el arranque
 

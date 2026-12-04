@@ -1,53 +1,65 @@
-# Plan de 90 días · diciembre 2026 a marzo 2027
+# Plan de 90 días · enero a marzo de 2027
 
-Objetivo: frenar la caída de la demanda no pagada y subir la conversión de la pauta sin
-aumentar el gasto en medios (crecer con caja). Las metas se miden con las queries de
-`diagnostico/sql/` y con el reporte semanal existente.
+**Objetivo:** recuperar primero la conversión de la pauta y después la demanda no pagada,
+sin aumentar el gasto en medios (crecer con caja). Las metas se miden con las queries de
+`diagnostico/sql/` y con el reporte semanal. Revisión con Dirección al cierre de cada mes.
 
-## Metas al día 90
+## Metas por mes
 
-| Métrica | Base | Meta |
+Base: promedio mensual de mayo a noviembre de 2026 (`sql/05_serie_mensual.sql`).
+
+| Métrica | Base | Enero | Febrero | Marzo |
+|---|---:|---:|---:|---:|
+| SQL de pauta al mes | 35 | 38 | 42 | **46** |
+| SQL no pagados al mes | 13 | 13 | 15 | **18** |
+| Leads de pauta al mes | 78 | 84 | 92 | **100** |
+| Costo por SQL de pauta | $7.9k | ≤ $7.2k | ≤ $6.5k | **≤ $6.0k** |
+| Menciones de Lapzo en respuestas de IA (30 preguntas fijas) | por medir | línea base | +10% | **+30%** |
+
+Las metas de SQL y costo por SQL asumen el mismo gasto mensual en pauta (~$275k MXN):
+más SQL con el mismo gasto es lo que baja el costo por SQL.
+
+## Diciembre 2026 · preparar el arranque
+
+- Definir las capacidades que se suman en enero: conversión y creatividad, y SEO técnico/IA por proyecto.
+- Definir las 30 preguntas de compra para medir la visibilidad en IA (ChatGPT, Gemini, Perplexity y Google).
+- Revisar con Ventas los SQL no pagados perdidos en 2026 y acordar qué cuenta como SQL.
+
+## Enero · arreglar la conversión
+
+| Semana | Acción | Responsable |
 |---|---|---|
-| SQL no pagados al mes | ~13 (prom. jul–nov 2026) | 18 |
-| Tasa de clic a lead en Meta y Microsoft | 2026 YTD | +25% |
-| Costo por SQL pagado | ~$7.0k MXN | ≤ $6.0k MXN |
-| Clics orgánicos de marca (Search Console) | nov 2026 | dejar de caer y regresar al nivel de marzo |
-| Menciones de Lapzo en respuestas de IA (set fijo de 30 preguntas) | por medir | línea base + 30% |
-| Meses de NMRR para recuperar el gasto en medios | 8.7 | ≤ 8 |
+| 1 | Mapa de conversión por campaña y landing (clic → lead → SQL) con BigQuery | Head de Marketing |
+| 1 | Mover presupuesto de las campañas de Google con costo por SQL mayor a $9k a las mejores, sin cambiar el total (`ads-optimiza`, en dry-run y con registro) | Head de Marketing |
+| 2 | 2 landings nuevas para Meta y Microsoft: diagnóstico gratuito y demo de 15 minutos | Head + Content Manager |
+| 2 | Arranca la auditoría técnica SEO: indexación, cambios en el sitio desde abril de 2026 y canibalización del blog | SEO/IA |
+| 3 | 3 creatividades nuevas por buyer persona en Meta | Content Manager |
+| 3–4 | Pruebas A/B de landing y oferta | Conversión |
+| Todo el mes | Contactar cada lead nuevo en menos de 5 minutos y medirlo; el motor outbound sigue cada viernes | Inbound SDR |
+| Cierre | Revisión con Dirección contra las metas de enero | Head de Marketing |
 
-## Días 0–30 · diagnosticar y arreglar lo rápido
+## Febrero · escalar lo que convierte
 
-- **Auditoría técnica SEO**: indexación, cobertura, cambios en el sitio desde abril 2026,
-  canibalización en el blog. Descarta o confirma una causa técnica de la caída de posición (9 → 12.8).
-- **Línea base de visibilidad en IA**: 30 preguntas de compra ("mejor plataforma de capacitación
-  para empresas en México", "LMS con IA", etc.) en ChatGPT, Gemini, Perplexity y resúmenes de Google.
-- **Conversión en pauta**: 3 pruebas A/B de landing y oferta en Meta y Microsoft (diagnóstico
-  gratuito, demo corta, caso de éxito por industria). Usar casos verificados del manual de marca.
-- **Creatividad**: renovar los anuncios de Meta con 3 ángulos nuevos por buyer persona.
-- **Revisión con Ventas** de los SQL no pagados perdidos en 2026 (por qué no cerraron).
-- **Reasignar presupuesto** dentro del mismo total: quitarlo a las campañas de Google con
-  costo por SQL alto y moverlo a lo que convierte. Hacerlo con `ads-optimiza` (dry-run y log).
+- Apagar las landings y anuncios perdedores y pasar el presupuesto a los ganadores. *Conversión*
+- Dos pruebas A/B nuevas por semana en Meta y Microsoft (oferta, formulario, creatividad). *Conversión*
+- Corregir lo que encuentre la auditoría y publicar las primeras 4 páginas pensadas para la IA:
+  comparativas, casos con cifras verificadas y preguntas de compradores. *SEO/IA + Content Manager*
+- Primer webinar con un cliente o partner, conectado al pipeline `[MKT] Webinars`. *Content Manager*
+- LinkedIn orgánico: 3 publicaciones por semana entre Dirección, clientes y marca. *Content Manager*
+- Arranca el programa de referidos con Customer Success. *Head de Marketing*
 
-## Días 31–60 · construir demanda no pagada
+## Marzo · demanda no pagada y decisión
 
-- **Contenido para IA y compra**: pasar del blog informativo a páginas que los asistentes citan:
-  comparativas, precios y rangos, casos con cifras verificadas, preguntas frecuentes de compradores
-  y datos propios (por ejemplo, un benchmark de capacitación en México).
-- **LinkedIn orgánico**: liderazgo de opinión de dirección y de clientes, publicaciones constantes y
-  distribución del contenido existente.
-- **Webinar mensual** con un cliente o un partner, conectado al pipeline `[MKT] Webinars`.
-- **Programa de referidos** con clientes actuales, en coordinación con Customer Success.
+- 4 páginas más pensadas para la IA y segunda medición de las 30 preguntas. *SEO/IA + Content Manager*
+- Segundo webinar y primeros referidos en pipeline. *Content Manager + Head*
+- Regla de caja: si el costo por SQL estuvo por debajo de $6.5k en febrero y marzo, subir la pauta 15% en abril. *Head de Marketing*
+- Renovar o cortar el proyecto SEO/IA según sus metas. *Head de Marketing*
+- Presentar a Dirección el resultado del trimestre y el plan de abril a junio. *Head de Marketing*
 
-## Días 61–90 · medir y escalar lo que funcione
+## Si algo se atrasa
 
-- Escalar las 1–2 pruebas ganadoras de pauta y apagar el resto.
-- Revisar las metas; si los SQL no pagados no suben, reasignar esfuerzo de contenido a eventos y partners.
-- Presentar el resultado a Dirección con las mismas queries de este repo.
-
-## Responsables por rol
-
-- **Head de Marketing**: prioridades, presupuesto, reporte a Dirección, revisión con Ventas.
-- **Content Manager**: contenido para IA y compra, LinkedIn orgánico, webinars.
-- **Inbound SDR**: respuesta rápida a leads, feedback de calidad de leads y de conversión no pagada.
-- **Capacidad por sumar**: creatividad y pruebas de conversión, y SEO técnico/GEO.
-  El perfil exacto se define aparte.
+| Riesgo | Plan B |
+|---|---|
+| La capacidad de conversión no está lista el 1 de febrero | Sprint creativo de 4 semanas con freelance, con el mismo presupuesto |
+| Enero cierra debajo de 35 SQL de pauta | Regresar el presupuesto a las 5 campañas con mejor costo por SQL de 2026 |
+| La auditoría encuentra una falla técnica grave | Corregirla antes de producir contenido nuevo |

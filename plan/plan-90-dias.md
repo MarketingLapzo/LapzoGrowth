@@ -13,7 +13,7 @@ aumentar el gasto en medios (crecer con caja). Las metas se miden con las querie
 | Costo por SQL pagado | ~$7.0k MXN | ≤ $6.0k MXN |
 | Clics orgánicos de marca (Search Console) | nov 2026 | dejar de caer y regresar al nivel de marzo |
 | Menciones de Lapzo en respuestas de IA (set fijo de 30 preguntas) | por medir | línea base + 30% |
-| Meses de NMRR para recuperar el gasto en medios | 8.6 | ≤ 8 |
+| Meses de NMRR para recuperar el gasto en medios | 8.7 | ≤ 8 |
 
 ## Días 0–30 · diagnosticar y arreglar lo rápido
 

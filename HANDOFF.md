@@ -9,6 +9,7 @@ Estado al 2026-12-03.
 - [x] Del lead al NMRR, pagado contra no pagado (`diagnostico/04`)
 - [x] Plan de 90 días con metas (`plan/plan-90-dias.md`)
 - [x] Queries reproducibles en `diagnostico/sql/`
+- [x] Validación de ganados (2026-12-04): sólo «Ganado» actual de Field Sales, revisados uno por uno
 
 ## Pendientes
 - [ ] **Causa técnica del orgánico**: revisar indexación, cobertura y cambios en el sitio
@@ -17,7 +18,7 @@ Estado al 2026-12-03.
       de "LMS", "plataforma de capacitación", "evaluación de desempeño"?
 - [ ] **Línea base de visibilidad en IA**: 30 preguntas de compra en ChatGPT, Gemini, Perplexity
       y los resúmenes de Google; registrar si citan a Lapzo y a qué competidores.
-- [ ] **SQL no pagados perdidos en 2026**: revisarlos con Ventas (la tasa a ganado bajó de 10.7% a 4.9%).
+- [ ] **SQL no pagados perdidos en 2026**: revisarlos con Ventas (la tasa a ganado bajó de 10.7% a 4.1%).
 - [ ] **Conversión por landing** en Meta y Microsoft: cruzar `ads_spend_by_ad` con los leads de HubSpot.
 - [ ] **Cuadrar cifras** contra el reporte semanal (`mkt-data-pipelines/reports`), que excluye
       pruebas, clientes y duplicados de empresa.

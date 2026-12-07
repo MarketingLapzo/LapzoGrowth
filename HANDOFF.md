@@ -31,7 +31,7 @@ Estado al 2026-12-06.
 - [ ] **Conversión por landing** en Meta y Microsoft: cruzar `ads_spend_by_ad` con los leads de HubSpot.
 - [ ] **Registrar el origen «Evento» y «Webinar» en HubSpot** (campaña y negocio) antes de cualquier evento,
       para poder medir la palanca hasta ganado. Medir el webinar del 1 de diciembre a 90 días (199 registros, 2 calificados).
-- [ ] **Registrar siempre la demo** en HubSpot: en 2025 sólo 21% de los SQL tienen una demo registrada.
+- [ ] **Registrar siempre la demo** en HubSpot: en 2025 sólo 17% de los SQL (87 de 520) tienen una demo registrada.
 - [ ] **Cuadrar cifras** contra el reporte semanal (`mkt-data-pipelines/reports`), que excluye
       pruebas, clientes y duplicados de empresa.
 

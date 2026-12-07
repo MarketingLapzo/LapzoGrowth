@@ -7,7 +7,7 @@
 -- completada del respaldo de Julio (reports.demos_respaldo_julio), igual que Cohorts.
 -- Corte 2026-12-06: Pagado 2025 389 SQL, 55 con demo, 20 ganados · 2026 352 SQL, 262 con demo, 21 ganados.
 --                  No pagado 2025 131 SQL, 32 con demo, 14 ganados · 2026 123 SQL, 96 con demo, 6 ganados.
--- Lectura: en 2025 sólo 21% de los SQL tienen una demo registrada (las reuniones no se tipificaban),
+-- Lectura: en 2025 sólo 17% de los SQL (87 de 520) tienen una demo registrada (las reuniones no se tipificaban),
 -- así que Cohorts no puede comparar 2025 contra 2026; la comparación anual sólo se puede hacer aquí.
 -- El reparto de Cohorts por canal se reproduce con el propio código de Growth Central:
 -- ver 08b_cohorts_por_canal.ts.

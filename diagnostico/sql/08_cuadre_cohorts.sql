@@ -48,3 +48,19 @@ WHERE EXTRACT(MONTH FROM d.new_lead_date_cdmx) <= 9
            AND LOWER(IFNULL(d.hs_analytics_source_data_1, '')) LIKE '%linkedin%')
 GROUP BY 1, 2
 ORDER BY 2, 1;
+
+-- 08c. Etapa actual de los SQL no pagados de 2026 (cohortes ene–sep). ¿Está subestimada la tasa de 4.9%?
+-- Resultado (corte 2026-12-06), 123 SQL: Ganado 6 · Perdido 42 + 1 (One Shots) · Descalificado 20 + 15 ·
+-- abiertos 39 = Demo Agendado 19, Negociación 5, No show 4, Nurture 4, Propuesta 3 + 1 (One Shots),
+-- Nurturing 2, Calificación 1. Sólo 9 están en etapas avanzadas (Negociación, Propuesta, Calificación).
+-- Sobre los SQL ya decididos (ganados + perdidos + descalificados): 6 de 84 = 7.1% en 2026 contra
+-- 14 de 120 = 11.7% en 2025. La caída es real aunque menor que 10.7% → 4.9%.
+SELECT p.label AS pipeline, s.label AS etapa, s.is_closed_won, COUNT(*) AS sqls
+FROM `marketing-digital-499918.hubspot.v_deal_channel` d
+JOIN `marketing-digital-499918.hubspot.hs_stages_raw` s ON s.stage_id = d.dealstage
+JOIN `marketing-digital-499918.hubspot.hs_pipelines_raw` p ON p.pipeline_id = d.pipeline
+WHERE d.date_entered_sql IS NOT NULL
+  AND EXTRACT(MONTH FROM d.new_lead_date_cdmx) <= 9 AND EXTRACT(YEAR FROM d.new_lead_date_cdmx) = 2026
+  AND NOT (d.deal_source_channel IN ('Google Ads', 'Microsoft Ads') OR d.hs_analytics_source = 'PAID_SOCIAL')
+GROUP BY 1, 2, 3 ORDER BY 1, sqls DESC;
+-- Para 2025 cambia el año; ese año 11 SQL no pagados siguen abiertos y 106 están cerrados sin ganar.

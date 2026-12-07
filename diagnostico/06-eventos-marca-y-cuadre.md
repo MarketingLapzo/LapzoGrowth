@@ -53,6 +53,11 @@ Sí cuentan la misma historia, pero no son la misma métrica, así que los porce
 4. **Ojo con la palabra «SQL».** En Cohorts, «SQL» es un negocio con demo que llegó a Lead Calificado.
    En el repo es cualquier negocio que entró a SQL. Por eso SQL → ganado da 13% para Organic en Cohorts
    y 4.9% para no pagado en el repo. **Lo que cayó es la parte de SQL no pagados que llegan a demo y a cierre.**
+5. **La tasa de 4.9% está algo subestimada, pero la caída es real** (`08c`). De los 123 SQL no pagados de
+   2026, 39 siguen abiertos (en 2025 eran 11). Sólo 9 están en etapas avanzadas (5 en Negociación, 4 en Propuesta
+   o Calificación); 19 siguen en «Demo agendado» meses después, y conviene limpiarlos. Sobre los SQL ya decididos,
+   la tasa a ganado bajó de 11.7% (14 de 120) a 7.1% (6 de 84). El PR de avance de pendientes (rama
+   `claude/cool-clarke-qe8qn5`) llega a la misma conclusión con su query de etapas.
 
 ## Hipótesis: ¿la palanca que falta son los eventos y la marca?
 

@@ -1,0 +1,72 @@
+-- Cuadre de HubSpot contra el RevModel de Finanzas (reports.finanzas_metricas, «Real» de finanzas.lapzo.com).
+-- Responde: ¿por qué el cuadro 1 del reporte ($777.5k en 2025) no coincide con los Bookings de Finanzas ($1.41M)?
+--
+-- Finanzas cuenta NMRR por MES DE CIERRE y lo reparte en Marketing, Outbound y Partners.
+-- El cuadro 1 (04, 07, 12) cuenta NMRR por COHORTE DE LEAD de ene–sep, sin Partners. Son preguntas distintas:
+--   cohorte = «¿cuánto cerraron los leads que entraron en ene–sep?» (sirve para conversión y canal);
+--   cierre  = «¿cuánto vendimos en el año?» (es el número de Finanzas y el que usa Dirección).
+--
+-- 14a. Finanzas por año (corte nov 2026; Finanzas cierra octubre, noviembre es preliminar):
+--                       Bookings    Marketing   Outbound   Partners   SQL mkt  SQL out  Costo mkt+out   Clientes nuevos
+--   2025 completo     $1,407,906    $895,475   $362,792   $149,639     574      191     $6,258,539        101
+--   2025 ene–nov      $1,221,199    $741,277   $333,292   $146,630     539      183     $5,742,256         84
+--   2026 ene–nov        $997,260    $623,290   $289,207    $84,763     296       89     $4,769,428 (ene–sep) 89
+--   Cambio ene–nov         −18%        −16%       −13%       −42%     −45%     −51%
+--   Costo por SQL: 2025 $8,181 ($6.26M / 765) · 2026 ene–sep $14,675 ($4.77M / 325).
+--
+-- 14b. HubSpot por mes de cierre (Field Sales, channel_demand = Marketing) contra Finanzas:
+--   2025 completo $850,624 contra $895,475 (95%) · 2026 ene–nov $675,996 contra $623,290 (108%).
+--   Mes a mes coinciden al peso en 13 de 23 meses; las diferencias son de mes de registro
+--   (p. ej. un negocio de $120k: marzo 2025 en Finanzas, abril en HubSpot) o de etiqueta Marketing/Outbound.
+--   Outbound 2026: Finanzas $289k incluye «Outbound / Otros» (Recovered, Referencia CEO y negocios sin canal);
+--   en HubSpot los OUT… suman $163k y con esos otros $226.7k.
+--
+-- 14c. Marketing por canal y mes de cierre (HubSpot, Field Sales, sólo channel_demand = Marketing):
+--                         2025 completo   2025 ene–nov   2026 ene–nov   cambio ene–nov
+--   Google Ads               $338,763       $265,662       $367,398         +38%
+--   Meta Ads                 $155,715       $146,715        $76,350         −48%
+--   Microsoft Ads             $28,915        $13,875        $25,300         +82%
+--   LinkedIn de pago               $0             $0        $10,000
+--   Orgánico / SEO           $122,867       $111,867        $86,632         −23%
+--   Directo, offline, ref.   $204,364       $141,370       $110,316         −22%
+--   Total Marketing          $850,624       $679,489       $675,996          −1%
+--   Pauta = 61% del NMRR de Marketing en 2025 (no 80%) y 71% en 2026.
+--
+-- 14d. Por qué Google 2025 da $131.8k en el cuadro 1 y $338.8k por cierre:
+--   de los $338.8k cerrados en 2025, $131.8k son leads de ene–sep 2025, $117.5k de leads de oct–dic 2025,
+--   $50.2k de leads de 2024 y $39.3k de negocios cuya fecha de lead HubSpot movió a 2026 (el contacto
+--   volvió a convertir y new_lead_date se sobrescribió). Ese último caso también saca negocios de la cohorte 2025.
+WITH w AS (
+  SELECT DATE(r.closedate, 'America/Mexico_City') AS cd, IFNULL(r.nmrr, IFNULL(r.amount, 0) / 12) AS n, d.new_lead_date_cdmx AS ld,
+    CASE WHEN STARTS_WITH(UPPER(IFNULL(r.channel_demand, '')), 'OUT') OR r.channel_demand = 'Outbound' THEN '6 Outbound'
+         WHEN r.channel_demand = 'Partner' THEN '7 Partner'
+         WHEN r.channel_demand IS NULL OR r.channel_demand <> 'Marketing' THEN '8 Otro'
+         WHEN d.deal_source_channel = 'Google Ads' THEN '1 Google Ads'
+         WHEN d.hs_analytics_source = 'PAID_SOCIAL' AND LOWER(IFNULL(d.hs_analytics_source_data_1, '')) LIKE '%linkedin%' THEN '2b LinkedIn'
+         WHEN d.hs_analytics_source = 'PAID_SOCIAL' THEN '2 Meta Ads'
+         WHEN d.deal_source_channel = 'Microsoft Ads' THEN '3 Microsoft Ads'
+         WHEN d.deal_source_channel = 'ORGANIC_SEARCH' THEN '4 Organico SEO'
+         ELSE '5 Directo offline referidos' END AS canal
+  FROM `marketing-digital-499918.hubspot.hs_deals_raw` r
+  JOIN `marketing-digital-499918.hubspot.hs_stages_raw` s ON s.stage_id = r.dealstage
+  JOIN `marketing-digital-499918.hubspot.hs_pipelines_raw` p ON p.pipeline_id = r.pipeline
+  LEFT JOIN `marketing-digital-499918.hubspot.v_deal_channel` d ON d.deal_id = r.deal_id
+  WHERE s.is_closed_won AND p.label = 'Field Sales Pipeline')
+SELECT canal,
+  ROUND(SUM(IF(cd BETWEEN '2025-01-01' AND '2025-12-31', n, 0))) AS cierre_2025,
+  ROUND(SUM(IF(cd BETWEEN '2025-01-01' AND '2025-11-30', n, 0))) AS cierre_2025_ene_nov,
+  ROUND(SUM(IF(cd BETWEEN '2026-01-01' AND '2026-11-30', n, 0))) AS cierre_2026_ene_nov,
+  ROUND(SUM(IF(cd BETWEEN '2025-01-01' AND '2025-12-31' AND ld < '2025-01-01', n, 0))) AS cierre_2025_de_leads_2024
+FROM w GROUP BY 1 ORDER BY 1;
+-- Finanzas (14a): SELECT mes, metrica, valor FROM `marketing-digital-499918.reports.finanzas_metricas`
+--   WHERE metrica IN ('Bookings','Marketing NMRR','Outbound NMRR','Partners NMRR','Marketing SQLs Plataforma',
+--   'Outbound SQLs Plataforma','Costo Mkt+outbound','New Clients') ORDER BY mes;
+
+-- 14e. Qué vende Lapzo (Field Sales, ganados con cierre ene 2025 – nov 2026; SQL desde 2025), por producto_lapzo:
+--   Aprendizaje 103 ganados $1,465,340 (66% del NMRR) · Oferta de Valor 12 $267,732 · Capacitación y Desarrollo
+--   Competencias 8 $164,578 · Aprendizaje Capacitación (Passdown) 12 $145,088 · TaaS 8 $94,500 ·
+--   Evaluaciones y competencias 2 $39,083 · Aprendizaje Desarrollo (Passdown) 2 $32,923 · Objetivos 2 $14,250 ·
+--   AI Course Builder 0. Reclutamiento aparece como módulo en 3 ganados.
+--   Por segmento: Enterprise (+1000) 17 ganados $442,570 ($26k c/u) · Large (501–1000) 37 $783,461 ($21k) ·
+--   Mid Market (151–500) 56 $674,643 ($12k) · Small Business (0–150) 38 $301,681 ($8k).
+--   SELECT producto_lapzo, segmento, COUNT(*), SUM(IFNULL(nmrr, amount/12)) … misma base que 14c, agrupada por campo.

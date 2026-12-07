@@ -70,3 +70,26 @@ FROM w GROUP BY 1 ORDER BY 1;
 --   Por segmento: Enterprise (+1000) 17 ganados $442,570 ($26k c/u) · Large (501–1000) 37 $783,461 ($21k) ·
 --   Mid Market (151–500) 56 $674,643 ($12k) · Small Business (0–150) 38 $301,681 ($8k).
 --   SELECT producto_lapzo, segmento, COUNT(*), SUM(IFNULL(nmrr, amount/12)) … misma base que 14c, agrupada por campo.
+
+-- 14f. Corroboración con la API de Finanzas en vivo (finanzas.lapzo.com/api/v1, 7 dic 2026, 23:33 UTC).
+--   Los tres conjuntos de la API: revenue/mensual (73 métricas «Real»), inicio/metricas (tablero) y planeacion/budget (plan 2027).
+--   La API reparte NMRR sólo en Marketing, Outbound y Partners, y SQL/pipeline en Marketing y Outbound por producto
+--   (Plataforma, AI Course Builder). No tiene Google, Meta, Microsoft, orgánico ni directo.
+--   Las cifras en vivo coinciden al peso con reports.finanzas_metricas (14a).
+--   Ene–sep (la base del cuadro 1), por mes de cierre:
+--     Bookings $886,426 → $803,864 (−9%) · Marketing $551,380 → $492,782 (−11%) · Outbound $212,032 → $242,264 (+14%)
+--     Partners $123,014 → $68,818 (−44%) · SQL Marketing 433 → 254 (−41%) · SQL Outbound 148 → 71 (−52%).
+--
+-- 14g. Definición de SQL. Finanzas cuenta date_entered_field_sales_sql por mes y channel_demand
+--   (2026: 47/26/31/34/18/18/21/28/29/22/19 en HubSpot contra 49/27/31/32/17/19/23/28/28/23/19 en Finanzas).
+--   El repo (04, 07, 11, 12, 13) usa date_entered_sql de v_deal_channel, una etapa anterior:
+--   cohorte ene–sep 2025: 520 con date_entered_sql y 384 con Field Sales SQL; ene–sep 2026: 475 contra 231.
+--   Además, el 2026-09-28 HubSpot llenó date_entered_sql en bloque a ~280 negocios viejos de Marketing.
+SELECT EXTRACT(YEAR FROM d.new_lead_date_cdmx) AS anio, COUNT(*) AS leads,
+  COUNTIF(d.date_entered_sql IS NOT NULL) AS sql_repo,
+  COUNTIF(r.date_entered_field_sales_sql IS NOT NULL) AS sql_finanzas
+FROM `marketing-digital-499918.hubspot.v_deal_channel` d
+JOIN `marketing-digital-499918.hubspot.hs_deals_raw` r USING (deal_id)
+WHERE EXTRACT(MONTH FROM d.new_lead_date_cdmx) <= 9 AND EXTRACT(YEAR FROM d.new_lead_date_cdmx) IN (2025, 2026)
+  AND NOT (d.hs_analytics_source = 'PAID_SOCIAL' AND LOWER(IFNULL(d.hs_analytics_source_data_1, '')) LIKE '%linkedin%')
+GROUP BY 1 ORDER BY 1;

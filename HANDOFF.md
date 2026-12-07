@@ -20,7 +20,14 @@ Estado al 2026-12-06.
       de cada frente). Estrategia agregó a Medición del funnel el paso «Origen Evento y Webinar en el CRM»
       (0 negocios con evento como origen, `sql/09` 9a): Medición baja de 50% a 42% y el promedio de 71% a 70%.
 
+- [x] Arquitectura de agentes (`assets/mapa-automatizacion/agentes.py` → `Arquitectura-agentes-Growth-Marketing.png`):
+      fuentes → chat madre que orquesta 19 agentes de Claude Code → servicios compartidos → salidas → validación
+      humana, más infraestructura (`growth-marketing-os/infra.md`) y gobernanza. Toma los % de `mapa.py`.
+
 ## Cómo regenerar el mapa de automatización
+(Para la arquitectura de agentes, mismos pasos con `agentes.py`, `agentes.html`, `--window-size=1800,1500`
+y salida `Arquitectura-agentes-Growth-Marketing.png`. Si se abre o cierra un subchat, actualiza la lista en
+`agentes.py` y el número de agentes del subtítulo.)
 1. Edita los pasos y su estado en `assets/mapa-automatizacion/mapa.py` (1 = corre solo, 0.5 = parcial o
    con un clic de aprobación, 0 = pendiente). El % de cada frente es el promedio de sus pasos.
 2. Desde esa carpeta: `python3 mapa.py` (genera `mapa.html`, que no se sube al repo).

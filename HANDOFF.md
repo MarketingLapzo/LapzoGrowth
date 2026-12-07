@@ -24,6 +24,9 @@ Estado al 2026-12-06.
       fuentes → chat madre que orquesta 19 agentes de Claude Code → servicios compartidos → salidas → validación
       humana, más infraestructura (`growth-marketing-os/infra.md`) y gobernanza. Toma los % de `mapa.py`.
 
+- [x] Plan integrado de Q1 2027 por palanca y por mes (`06`, `sql/11`): $221k de NMRR esperado contra $293k de
+      Q1 2026 y $330k de Q1 2025; techo de $295k si el cierre se recupera desde enero.
+
 ## Cómo regenerar el mapa de automatización
 (Para la arquitectura de agentes, mismos pasos con `agentes.py`, `agentes.html`, `--window-size=1800,1500`
 y salida `Arquitectura-agentes-Growth-Marketing.png`. Si se abre o cierra un subchat, actualiza la lista en

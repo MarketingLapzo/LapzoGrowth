@@ -125,3 +125,29 @@ Lectura:
   hace falta recuperar la conversión del lead no pagado y de la pauta, no sólo el volumen.
 - Lo que más separa al plan de la meta de arrastre es lo no pagado: +$50k sólo con que sus SQL cierren como en 2025.
   Por eso revisar con Ventas los SQL no pagados perdidos es el pendiente con más retorno.
+
+## Plan integrado de Q1 2027: por palanca y por mes
+
+Fuente: `sql/11_embudo_q1_por_palanca.sql`. Toma los volúmenes del plan de 90 días y los reparte por canal y
+por mes; cada paso usa la tasa real de ene–sep 2026 de su canal (cohortes maduras), no una meta.
+
+| Paso del embudo | Q1 2025 | Q1 2026 | Q1 2027 (plan) |
+|---|---:|---:|---:|
+| Leads de marketing | 423 | 372 | 363 |
+| Demos completadas | no comparable¹ | 190 | 183 |
+| SQL de marketing | 138 | 188 | 172 |
+| Oportunidades outbound | 45 | 42 | 36 |
+| Ganados | 14 | 20 | 14.2 (esperados) |
+| **NMRR nuevo** | **$330.3k** | **$293.0k** | **$221k** |
+
+¹ En 2025 sólo 17% de los SQL tiene demo registrada (`08`); HubSpot muestra 39 en Q1 2025, que no es el dato real.
+Q1 2025 incluye un negocio outbound de $100k (marzo).
+
+Por palanca (Q1 2027): Google 81 SQL → $84.3k · Meta 36 → $20.6k · Microsoft 9 → $2.2k ·
+orgánico y offline 40 → $40.8k · piloto de eventos 6 → $6.1k · outbound 36 oportunidades → $57.4k ·
+cierre de orgánico y offline en la cohorte de marzo → +$9.8k. Por mes: $60k (ene), $70k (feb), $91k (mar).
+
+**Por qué $221k y no $206k (escenario Plan de `10`):** +$5.6k porque los SQL de Microsoft pasan a Google, donde
+cada SQL vale $1,041 contra $246; y +$9.8k si el cierre de los SQL de orgánico y offline de la cohorte de marzo
+llega a la mitad del camino entre 2026 y 2025 ($1,564 por SQL), con la revisión con Ventas y las reglas de CRM.
+«Plan + conversión» ($295k) sigue siendo el techo: exige recuperar el cierre desde enero.

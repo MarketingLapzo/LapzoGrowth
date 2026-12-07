@@ -143,9 +143,12 @@ por mes; cada paso usa la tasa real de ene–sep 2026 de su canal (cohortes madu
 ¹ En 2025 sólo 17% de los SQL tiene demo registrada (`08`); HubSpot muestra 39 en Q1 2025, que no es el dato real.
 Q1 2025 incluye un negocio outbound de $100k (marzo).
 
-Por palanca (Q1 2027): Google 81 SQL → $84.3k · Meta 36 → $20.6k · Microsoft 9 → $2.2k ·
-orgánico y offline 40 → $40.8k · piloto de eventos 6 → $6.1k · outbound 36 oportunidades → $57.4k ·
+Por canal (Q1 2027, `11d` y `11e`): Google 81 SQL → $84.3k · Meta 36 → $20.6k · Microsoft 9 → $2.2k ·
+LinkedIn $0 (gasto desde el 24 nov 2026, sin histórico: queda como prueba) · orgánico / SEO 15 → $11.5k ·
+directo, offline y referidos 25 → $29.3k · piloto de eventos 6 → $6.1k · outbound 36 oportunidades → $57.4k ·
 cierre de orgánico y offline en la cohorte de marzo → +$9.8k. Por mes: $60k (ene), $70k (feb), $91k (mar).
+Outbound: el motor semanal entrega hoy unos 110 contactos por semana (meta de 300 con más créditos de datos);
+la conversión de contacto a oportunidad todavía no se mide, así que el forecast usa las oportunidades del plan.
 
 **Por qué $221k y no $206k (escenario Plan de `10`):** +$5.6k porque los SQL de Microsoft pasan a Google, donde
 cada SQL vale $1,041 contra $246; y +$9.8k si el cierre de los SQL de orgánico y offline de la cohorte de marzo

@@ -93,3 +93,20 @@ JOIN `marketing-digital-499918.hubspot.hs_deals_raw` r USING (deal_id)
 WHERE EXTRACT(MONTH FROM d.new_lead_date_cdmx) <= 9 AND EXTRACT(YEAR FROM d.new_lead_date_cdmx) IN (2025, 2026)
   AND NOT (d.hs_analytics_source = 'PAID_SOCIAL' AND LOWER(IFNULL(d.hs_analytics_source_data_1, '')) LIKE '%linkedin%')
 GROUP BY 1 ORDER BY 1;
+
+-- 14h. ¿De dónde salen los números de la hoja «OKRs vs Resultados» (histórico 2025 y 2026)?
+-- Totales anuales de Finanzas para SQL, demos, pipeline nuevo y costo. Resultado (corte 2026-12-07):
+--   2025: Total SQLs 765 (Marketing 574 + Outbound 191) = hoja. Demos completados 633 (hoja: 960).
+--         Pipeline nuevo $9,988,073 (hoja: $9,945,000 = 765 × $13,000). Costo Mkt+outbound $6,258,539
+--         (hoja: $5,410,000, que excluye Dirección) → costo por SQL $8,181 vs $7,072 de la hoja.
+--   2026 ene–nov: Total SQLs 389 (hoja: 420, año completo). Demos completados 108 (registro incompleto).
+--         Pipeline nuevo $4,670,365 → $12,006 por SQL (hoja usa $13,000).
+SELECT metrica,
+  SUM(IF(mes BETWEEN '2025-01' AND '2025-12', valor, NULL)) AS y2025,
+  SUM(IF(mes BETWEEN '2026-01' AND '2026-12', valor, NULL)) AS y2026
+FROM `marketing-digital-499918.reports.finanzas_metricas`
+WHERE fuente = 'revenue/mensual'
+  AND metrica IN ('Total SQLs','Marketing SQLs Plataforma','Outbound SQLs Plataforma',
+                  'Total demos completados Plataforma','Total demos completados AI Course Builder',
+                  'Total new pipeline','Costo Mkt+outbound','Bookings')
+GROUP BY metrica ORDER BY metrica;

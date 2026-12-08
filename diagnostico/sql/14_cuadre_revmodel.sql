@@ -146,3 +146,32 @@ FROM (SELECT *, EXTRACT(YEAR FROM cd) AS cy FROM w), UNNEST([2025, 2026]) AS yr
 GROUP BY 1, 2 ORDER BY 1, 2;
 -- Pipeline: SELECT metrica, SUM(valor) FROM `marketing-digital-499918.reports.finanzas_metricas`
 --   WHERE fuente = 'revenue/mensual' AND (metrica LIKE 'Pipeline %' OR metrica = 'Total new pipeline') … por rango de meses.
+
+-- 14j. SQL con la definición de Finanzas (decisión del 2026-12-08), por canal, ene–sep, por mes en que entró a SQL de Field Sales.
+--   Por qué el repo contaba casi el doble: de los 475 «SQL» de la cohorte ene–sep 2026 con date_entered_sql,
+--   244 nunca entraron a SQL de Field Sales: 161 siguen en el pipeline «Leads Inbound» (54 descalificados, 53 con demo
+--   agendada, 28 no show, 26 nurture) y 82 se descalificaron en Field Sales sin pasar por SQL.
+--   Resultado (SQL · valor NMRR de esos SQL), 2025 → 2026:
+--     Google Ads 173 → 133 (−23%) · $2.12M → $1.45M (−32%)     Meta Ads 64 → 24 (−63%) · $719k → $272k (−62%)
+--     Microsoft Ads 44 → 28 (−36%) · $555k → $337k (−39%)       Orgánico 39 → 18 (−54%) · $598k → $279k (−53%)
+--     Directo/offline/referidos 67 → 48 (−28%) · $1.14M → $738k  Outbound 150 → 61 (−59%) · $2.33M → $720k (−69%)
+--   Marketing (suma de canales) 389 → 252; Finanzas 433 → 254 (2026 cuadra; 2025 HubSpot queda 10% abajo por etiqueta de canal).
+WITH x AS (
+  SELECT DATE(r.date_entered_field_sales_sql, 'America/Mexico_City') AS sd, IFNULL(r.nmrr, IFNULL(r.amount, 0) / 12) AS n,
+    CASE WHEN STARTS_WITH(UPPER(IFNULL(r.channel_demand, '')), 'OUT') OR r.channel_demand = 'Outbound' THEN '6 Outbound'
+         WHEN r.channel_demand = 'Partner' THEN '7 Partner'
+         WHEN r.channel_demand IS NULL OR r.channel_demand <> 'Marketing' THEN '8 Otro'
+         WHEN d.deal_source_channel = 'Google Ads' THEN '1 Google Ads'
+         WHEN d.hs_analytics_source = 'PAID_SOCIAL' AND LOWER(IFNULL(d.hs_analytics_source_data_1, '')) LIKE '%linkedin%' THEN '2b LinkedIn'
+         WHEN d.hs_analytics_source = 'PAID_SOCIAL' THEN '2 Meta Ads'
+         WHEN d.deal_source_channel = 'Microsoft Ads' THEN '3 Microsoft Ads'
+         WHEN d.deal_source_channel = 'ORGANIC_SEARCH' THEN '4 Organico SEO'
+         ELSE '5 Directo offline referidos' END AS canal
+  FROM `marketing-digital-499918.hubspot.hs_deals_raw` r
+  LEFT JOIN `marketing-digital-499918.hubspot.v_deal_channel` d ON d.deal_id = r.deal_id
+  WHERE r.date_entered_field_sales_sql IS NOT NULL)
+SELECT canal,
+  COUNTIF(sd BETWEEN '2025-01-01' AND '2025-09-30') AS sql_2025, COUNTIF(sd BETWEEN '2026-01-01' AND '2026-09-30') AS sql_2026,
+  ROUND(SUM(IF(sd BETWEEN '2025-01-01' AND '2025-09-30', n, 0))) AS nmrr_sql_2025,
+  ROUND(SUM(IF(sd BETWEEN '2026-01-01' AND '2026-09-30', n, 0))) AS nmrr_sql_2026
+FROM x GROUP BY 1 ORDER BY 1;

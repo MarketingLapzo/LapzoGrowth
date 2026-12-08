@@ -110,3 +110,39 @@ WHERE fuente = 'revenue/mensual'
                   'Total demos completados Plataforma','Total demos completados AI Course Builder',
                   'Total new pipeline','Costo Mkt+outbound','Bookings')
 GROUP BY metrica ORDER BY metrica;
+
+-- 14i. Puente del cierre 2025 del cuadro 1 ($777.5k) a los Bookings 2025 de Finanzas ($1,407,906). Corte 2026-12-08.
+--   Cuadro 1 2025: Marketing $484.1k (cohorte de leads ene–sep 2025, cerrada cuando sea) + Outbound $293.5k.
+--   Marketing (channel_demand = Marketing, Field Sales, por año de cierre y cubeta de fecha de lead):
+--     cohorte ene–sep 2025 cerrada en 2025 $421.6k · cerrada en 2026 $54.4k (sale) · etiqueta «Otro» $8.2k (sale)
+--     + leads oct–dic 2025 cerrados en 2025 $218.3k + leads de 2024 o antes $154.7k + sin fecha de lead $56.1k
+--     = HubSpot por cierre 2025 $850.6k; + $44.9k de diferencia de registro HubSpot vs Finanzas = $895.5k.
+--   Outbound: $293.5k → $362.8k de Finanzas (+$69.3k: oportunidades creadas fuera de ene–sep y «Outbound / Otros»).
+--   Partners: +$149.6k (no está en el cuadro 1).
+--   Total: 777.5 + 411.4 + 69.3 + 149.6 = $1,407.9k.
+--   2026: Marketing por cierre ene–nov $688.5k, de los cuales $194.3k vienen de leads de 2025 o antes.
+--   Pipeline nuevo de Finanzas (equivalente a «NMRR de SQL»), ene–sep: $7.86M → $3.90M (−50%);
+--   Marketing $5.40M → $3.06M (−43%), Outbound / Otros $2.47M → $0.84M (−66%).
+WITH w AS (
+  SELECT DATE(r.closedate, 'America/Mexico_City') AS cd, IFNULL(r.nmrr, IFNULL(r.amount, 0) / 12) AS n, d.new_lead_date_cdmx AS ld,
+    CASE WHEN STARTS_WITH(UPPER(IFNULL(r.channel_demand, '')), 'OUT') OR r.channel_demand = 'Outbound' THEN 'Outbound'
+         WHEN r.channel_demand = 'Partner' THEN 'Partner'
+         WHEN r.channel_demand IS NULL OR r.channel_demand <> 'Marketing' THEN 'Otro'
+         WHEN d.hs_analytics_source = 'PAID_SOCIAL' AND LOWER(IFNULL(d.hs_analytics_source_data_1, '')) LIKE '%linkedin%' THEN 'LinkedIn'
+         ELSE 'Marketing' END AS g
+  FROM `marketing-digital-499918.hubspot.hs_deals_raw` r
+  JOIN `marketing-digital-499918.hubspot.hs_stages_raw` s ON s.stage_id = r.dealstage
+  JOIN `marketing-digital-499918.hubspot.hs_pipelines_raw` p ON p.pipeline_id = r.pipeline
+  LEFT JOIN `marketing-digital-499918.hubspot.v_deal_channel` d ON d.deal_id = r.deal_id
+  WHERE s.is_closed_won AND p.label = 'Field Sales Pipeline')
+SELECT g, yr,
+  ROUND(SUM(IF(cy = yr AND ld BETWEEN DATE(yr, 1, 1) AND DATE(yr, 9, 30), n, 0))) AS lead_ene_sep_cierra_mismo_anio,
+  ROUND(SUM(IF(cy > yr AND ld BETWEEN DATE(yr, 1, 1) AND DATE(yr, 9, 30), n, 0))) AS lead_ene_sep_cierra_despues,
+  ROUND(SUM(IF(cy = yr AND ld BETWEEN DATE(yr, 10, 1) AND DATE(yr, 12, 31), n, 0))) AS lead_oct_dic,
+  ROUND(SUM(IF(cy = yr AND ld < DATE(yr, 1, 1), n, 0))) AS lead_anios_previos,
+  ROUND(SUM(IF(cy = yr AND ld IS NULL, n, 0))) AS sin_fecha_de_lead,
+  ROUND(SUM(IF(cy = yr, n, 0))) AS cierre_del_anio
+FROM (SELECT *, EXTRACT(YEAR FROM cd) AS cy FROM w), UNNEST([2025, 2026]) AS yr
+GROUP BY 1, 2 ORDER BY 1, 2;
+-- Pipeline: SELECT metrica, SUM(valor) FROM `marketing-digital-499918.reports.finanzas_metricas`
+--   WHERE fuente = 'revenue/mensual' AND (metrica LIKE 'Pipeline %' OR metrica = 'Total new pipeline') … por rango de meses.

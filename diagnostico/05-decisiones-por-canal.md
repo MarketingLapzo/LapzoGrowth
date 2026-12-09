@@ -1,7 +1,7 @@
 # 05 · Decisiones por canal: pauta, orgánico y outbound
 
 Fuente: `sql/03`, `sql/05`, `sql/06_outbound_y_recovered.sql`, `sql/07_nmrr_por_plataforma.sql`.
-Ganados y NMRR: cohortes enero–septiembre, ganado = hoy en «Ganado» de Field Sales.
+Ganados y NMRR: cohortes enero–septiembre, ganado = hoy en «Ganado» de Field Sales. Corte: 2026-12-06.
 
 ## Dónde se perdió el NMRR (enero–septiembre, 2025 → 2026)
 
@@ -11,9 +11,9 @@ Ganados y NMRR: cohortes enero–septiembre, ganado = hoy en «Ganado» de Field
 | Meta Ads | $53.9k | $40.0k | −$14k |
 | Microsoft Ads | $22.0k | $15.5k | −$7k |
 | Orgánico (SEO) | $142.0k | $35.2k | −$107k |
-| Directo, offline, referidos y otros | $134.4k | $67.6k | −$67k |
+| Directo, offline, referidos y otros | $134.4k | $90.1k | −$44k |
 | Outbound (por fecha de oportunidad) | $293.5k | $119.6k | −$174k |
-| **Total** (un negocio de $7.5k cuenta en dos canales) | **$770k** | **$506k** | **−34%** |
+| **Total** | **$777.5k** | **$528.5k** | **−32%** |
 
 Outbound 2025 incluye un negocio de $100k; sin él, outbound cae 38%.
 

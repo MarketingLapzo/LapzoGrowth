@@ -18,7 +18,12 @@ plan para revertirla. Objetivo de negocio: **crecer con caja** (cada peso invert
 - Guarda cada query nueva en `diagnostico/sql/` con un comentario que diga qué responde.
 
 ## Reglas de los números
-- Leads y SQL se cuentan **por cohorte de fecha de lead** (hora CDMX).
+- Leads se cuentan **por cohorte de fecha de lead** (hora CDMX).
+- **SQL = definición de Finanzas** (decidido el 2026-12-08): el negocio entra a la etapa SQL de Field Sales
+  (`hs_deals_raw.date_entered_field_sales_sql`), contado por mes de esa fecha. No uses `v_deal_channel.date_entered_sql`:
+  marca leads que siguen en «Leads Inbound» (demo agendada, no show, nurture) o que se descalificaron. Ver `diagnostico/sql/14_cuadre_revmodel.sql` (14g, 14j).
+- Dinero total (Bookings, Marketing, Outbound, Partners) sale de Finanzas (`reports.finanzas_metricas`) por mes de cierre;
+  el reparto de Marketing por canal sale de HubSpot por mes de cierre.
 - NMRR = propiedad `nmrr` de HubSpot o `amount / 12` si viene vacía (igual que el reporte semanal).
 - Para comparar ganados entre años, usa cohortes maduras (enero–septiembre): las de los últimos
   dos meses todavía no cierran.

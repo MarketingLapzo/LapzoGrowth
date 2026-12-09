@@ -16,7 +16,7 @@ con el objetivo de negocio de **crecer con caja**.
 ## Hallazgos en una línea
 
 La caída es transversal, pero el hueco en ingresos está en la **demanda no pagada**
-(NMRR −63% contra 2025). La pauta, aunque más cara, sigue recuperando su inversión en 8.7 meses.
+(NMRR −55% contra 2025, cohortes enero–septiembre, corte 2026-12-06). La pauta, aunque más cara, sigue recuperando su inversión en 8.7 meses.
 La búsqueda orgánica cayó sobre todo en el blog informativo, con un patrón compatible con que la
 búsqueda se está moviendo a respuestas de IA.
 

@@ -69,4 +69,8 @@ Organic propone qué subchat toma cada una.
 |---|---:|---|
 | La pauta se queda en su base | −$29.5k | Regresar el presupuesto a las campañas con mejor costo por SQL de 2026 |
 | Outbound se queda en 7 SQL al mes | −$14.2k | Calentar cuentas con contenido y retargeting; ver la capacidad de créditos de Apollo |
+
+**Propuesta pendiente de OK (outbound):** la capacidad del motor en Q1 es ≈85–95 contactos por semana (≈1,100–1,250),
+contra ~1,430 del plan. Opciones: ≈1,000 créditos más de Apollo al mes (o ≈800–900 de Lusha) para sostener $208k,
+o bajar outbound a 7 · 8 · 8 SQL (meta ≈$198k). La meta no cambia sin el OK de Diego.
 | Meta se queda en su base | −$8.0k | Sprint creativo de 4 semanas con el mismo presupuesto |

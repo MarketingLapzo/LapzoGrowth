@@ -1,6 +1,6 @@
 # Handoff
 
-Estado al 2026-12-06.
+Estado al 2026-12-09.
 
 ## Hecho
 - [x] Diagnóstico de demanda por canal 2024–2026 (`diagnostico/01`)
@@ -16,16 +16,19 @@ Estado al 2026-12-06.
 - [x] Hipótesis de eventos y marca: sin datos de eventos en HubSpot; marca −17%, sin marca −73% (`06`, `sql/09`)
 - [x] Proyección de NMRR de las cohortes ene–mar 2027: inercia $156k, plan $206k, plan + conversión $295k (`06`, `sql/10`)
 - [x] Mapa de automatización de Growth Marketing (`assets/mapa-automatizacion/`): 70% promedio en 8 frentes.
-      Los % son estimaciones de Gestión Growth Marketing, sin validar (procesos de Cloud Scheduler y reportes
+      Los % son estimaciones de Gestión Growth Marketing, sin validar ni respaldo en una query (procesos de Cloud Scheduler y reportes
       de cada frente). Estrategia agregó a Medición del funnel el paso «Origen Evento y Webinar en el CRM»
       (0 negocios con evento como origen, `sql/09` 9a): Medición baja de 50% a 42% y el promedio de 71% a 70%.
 
 - [x] Arquitectura de agentes (`assets/mapa-automatizacion/agentes.py` → `Arquitectura-agentes-Growth-Marketing.png`):
-      fuentes → chat madre que orquesta 19 agentes de Claude Code → servicios compartidos → salidas → validación
+      fuentes → chat madre que orquesta 19 agentes de Claude Code (sesiones al 7 dic; hay más desde entonces) → servicios compartidos → salidas → validación
       humana, más infraestructura (`growth-marketing-os/infra.md`) y gobernanza. Toma los % de `mapa.py`.
 
-- [x] Plan integrado de Q1 2027 por palanca y por mes (`06`, `sql/11`): $221k de NMRR esperado contra $293k de
-      Q1 2026 y $330k de Q1 2025; techo de $295k si el cierre se recupera desde enero.
+- [x] ~~Plan integrado de Q1 2027 por palanca y por mes (`06`, `sql/11`): $221k de NMRR esperado contra $293k de
+      Q1 2026 y $330k de Q1 2025; techo de $295k si el cierre se recupera desde enero.~~ Sustituido el 8 dic por la versión con el SQL de Finanzas.
+- [x] **Meta oficial Q1 2027: $208k** (decisión de Diego, 9 dic): forecast con el SQL de Finanzas (`sql/16`, 16g), techo $240k,
+      inercia $140k. El cuadro 1 del deck va por mes de cierre con Finanzas; el ajuste de registro HubSpot contra Finanzas
+      (−$114k en el cambio 2025→2026) sigue sin explicar. `plan/plan-90-dias.md` ya está alineado a $208k.
 
 ## Cómo regenerar el mapa de automatización
 (Para la arquitectura de agentes, mismos pasos con `agentes.py`, `agentes.html`, `--window-size=1800,1500`
@@ -50,10 +53,13 @@ y salida `Arquitectura-agentes-Growth-Marketing.png`. Si se abre o cierra un sub
       de "LMS", "plataforma de capacitación", "evaluación de desempeño"?
 - [ ] **Línea base de visibilidad en IA**: la arma el subchat «SEO y LLMs» (Apify y el AEO de HubSpot).
       Aquí sólo se usa su tabla para la meta de +30% de menciones.
-- [ ] **SQL no pagados perdidos en 2026**: revisarlos con Ventas (la tasa a ganado bajó de 10.7% a 4.9%).
-      Es la palanca con más retorno de la proyección: +$50k de NMRR por trimestre si vuelve al nivel de 2025.
+- [ ] **SQL no pagados perdidos en 2026**: revisarlos con Ventas (Diego con Ventas, 20 dic). Con el SQL de Finanzas la tasa
+      a ganado de orgánico y offline va de 13.5% a 10.0% (antes se leía 10.7% → 4.9% por la definición vieja); la palanca
+      vale +$2.3k en Q1 (`sql/16`, 16f y 16g), no +$50k.
+- [ ] **Umbrales de costo por SQL por canal** con la definición de Finanzas: propuesta en revisión con Diego.
+- [ ] **Explicar con Finanzas los −$114k** de ajuste de registro HubSpot contra Finanzas (mes o etiqueta distinta).
 - [ ] **Conversión por landing** en Meta y Microsoft: cruzar `ads_spend_by_ad` con los leads de HubSpot.
-- [ ] **Registrar el origen «Evento» y «Webinar» en HubSpot** (campaña y negocio) antes de cualquier evento,
+- [ ] **Registrar el origen «Evento» y «Webinar» en HubSpot** (CRM, 15 dic; campaña y negocio) antes de cualquier evento,
       para poder medir la palanca hasta ganado. Medir el webinar del 1 de diciembre a 90 días (199 registros, 2 calificados).
 - [ ] **Registrar siempre la demo** en HubSpot: en 2025 sólo 17% de los SQL (87 de 520) tienen una demo registrada.
 - [ ] **Cuadrar cifras** contra el reporte semanal (`mkt-data-pipelines/reports`), que excluye

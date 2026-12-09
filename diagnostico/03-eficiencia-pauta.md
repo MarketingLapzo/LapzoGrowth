@@ -28,11 +28,11 @@ Cohortes maduras (leads de enero–septiembre):
 | | 2025 | 2026 |
 |---|---:|---:|
 | Gasto de pauta | $2.12M | $2.47M |
-| Negocios ganados de pauta | 20 | 22 |
-| NMRR ganado de pauta | $207.7k | **$288.7k (+39%)** |
-| Meses de NMRR para recuperar el gasto en medios | 10.2 | **8.6** |
+| Negocios ganados de pauta | 20 | 21 |
+| NMRR ganado de pauta | $207.7k | **$283.5k (+36%)** |
+| Meses de NMRR para recuperar el gasto en medios | 10.2 | **8.7** |
 
-Con menos SQL, la pauta genera **más NMRR que en 2025** y recupera su gasto más rápido.
+Con menos SQL, la pauta genera **más NMRR que en 2025** y recupera su gasto más rápido. (Ganado = hoy en «Ganado» de Field Sales; ver `04`.)
 La operación de pauta (presupuesto, ritmo de gasto, optimización con trazabilidad) ya está
 instrumentada en `mkt-data-pipelines`.
 

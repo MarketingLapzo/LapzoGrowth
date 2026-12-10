@@ -7,7 +7,7 @@ con el objetivo de negocio de **crecer con caja**.
 
 | Carpeta | Qué hay |
 |---|---|
-| `diagnostico/` | Hallazgos por tema: demanda por canal, búsqueda orgánica e IA, eficiencia de pauta, del lead al NMRR |
+| `diagnostico/` | Hallazgos por tema: demanda por canal, búsqueda orgánica e IA, eficiencia de pauta, del lead al NMRR y avance de pendientes |
 | `diagnostico/sql/` | Queries reproducibles contra BigQuery (`marketing-digital-499918`) que respaldan cada cifra |
 | `plan/` | Plan de 90 días con metas medibles |
 | `CLAUDE.md` | Contexto para que Claude retome el trabajo |

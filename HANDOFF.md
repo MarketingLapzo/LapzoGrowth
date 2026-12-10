@@ -29,6 +29,7 @@ Estado al 2026-12-09.
 - [x] **Meta oficial Q1 2027: $208k** (decisión de Diego, 9 dic): forecast con el SQL de Finanzas (`sql/16`, 16g), techo $240k,
       inercia $140k. El cuadro 1 del deck va por mes de cierre con Finanzas; el ajuste de registro HubSpot contra Finanzas
       (−$114k en el cambio 2025→2026) sigue sin explicar. `plan/plan-90-dias.md` ya está alineado a $208k.
+- [x] Avance de pendientes: orgánico por página, Meta contra HubSpot y etapa de los SQL no pagados (`diagnostico/05`)
 
 ## Cómo regenerar el mapa de automatización
 (Para la arquitectura de agentes, mismos pasos con `agentes.py`, `agentes.html`, `--window-size=1800,1500`
@@ -49,16 +50,27 @@ y salida `Arquitectura-agentes-Growth-Marketing.png`. Si se abre o cierra un sub
       se perdieron las posiciones 1–3 de abril a agosto, los recursos se descargan sin formulario desde
       el 25 de septiembre (contactos orgánicos de 75 a 25 al mes) y 122 redirecciones dan 404.
       Aquí sólo falta medir el efecto de sus correcciones en SQL orgánicos.
+      Avance previo (`diagnostico/05`): no es indexación. Las mismas 167 páginas del blog pierden 76% de
+      impresiones y bajan de posición 8.7 a 15.6. Falta ubicar la semana en que empieza y cruzarla con las
+      actualizaciones de Google y con los cambios del sitio.
 - [ ] **Búsquedas de la categoría en México** (Google Trends o Semrush): ¿cae la demanda total
       de "LMS", "plataforma de capacitación", "evaluación de desempeño"?
 - [ ] **Línea base de visibilidad en IA**: la arma el subchat «SEO y LLMs» (Apify y el AEO de HubSpot).
       Aquí sólo se usa su tabla para la meta de +30% de menciones.
+      Alcance: 30 preguntas de compra en ChatGPT, Gemini, Perplexity y los resúmenes de Google;
+      registrar si citan a Lapzo y a qué competidores.
 - [ ] **SQL no pagados perdidos en 2026**: revisarlos con Ventas (Diego con Ventas, 20 dic). Con el SQL de Finanzas la tasa
       a ganado de orgánico y offline va de 13.5% a 10.0% (antes se leía 10.7% → 4.9% por la definición vieja); la palanca
       vale +$2.3k en Q1 (`sql/16`, 16f y 16g), no +$50k.
+      Avance previo con la definición anterior de SQL (`diagnostico/05`): 34 de 123 siguen abiertos,
+      19 de ellos en "Demo agendado". Revisar si están activos y por qué subieron los descalificados (20 → 35).
+- [ ] **Meta contra HubSpot** (avance en `diagnostico/05`): en oct–nov 2026 sólo 19% de los leads que
+      reporta Meta llegan a HubSpot. Revisar el evento de conversión y los formularios antes de
+      cambiar la creatividad.
 - [ ] **Umbrales de costo por SQL por canal** con la definición de Finanzas: propuesta en revisión con Diego.
 - [ ] **Explicar con Finanzas los −$114k** de ajuste de registro HubSpot contra Finanzas (mes o etiqueta distinta).
-- [ ] **Conversión por landing** en Meta y Microsoft: cruzar `ads_spend_by_ad` con los leads de HubSpot.
+- [ ] **Conversión por landing** en Meta y Microsoft: cruzar `ads_spend_by_ad` con los leads de HubSpot
+      (los negocios no traen el ID del anuncio; hace falta UTM o `campana_del_lead` consistente).
 - [ ] **Registrar el origen «Evento» y «Webinar» en HubSpot** (CRM, 15 dic; campaña y negocio) antes de cualquier evento,
       para poder medir la palanca hasta ganado. Medir el webinar del 1 de diciembre a 90 días (199 registros, 2 calificados).
 - [ ] **Registrar siempre la demo** en HubSpot: en 2025 sólo 17% de los SQL (87 de 520) tienen una demo registrada.
